@@ -1,12 +1,12 @@
 {
-  "projectId": "gen-lang-client-0381337271",
-  "appId": "1:18987809933:web:380c285b50fb339e1ff6c4",
-  "apiKey": "AIzaSyATFa4fw_TsJzPId-N71iGaeTJAnL1ILCo",
-  "authDomain": "gen-lang-client-0381337271.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-folioroom-1cd00171-16de-4516-b3c1-6503272992a2",
-  "storageBucket": "gen-lang-client-0381337271.firebasestorage.app",
-  "messagingSenderId": "18987809933",
-  "measurementId": "",
-  "oAuthClientId": "18987809933-2jql4uq42i995rk2g5rakmj8lvq4gvfj.apps.googleusercontent.com",
+  "projectId": "leafnote-b6758",
+  "appId": "1:52260048626:web:a052484148c882f847ca6b",
+  "apiKey": "AIzaSyB0Tnfi6jHMEzT-Mx3whEN3Hy1oj7OPfz0",
+  "authDomain": "leafnote-b6758.firebaseapp.com",
+  "firestoreDatabaseId": "(default)",
+  "storageBucket": "leafnote-b6758.firebasestorage.app",
+  "messagingSenderId": "52260048626",
+  "measurementId": "G-QC73VTG914",
+  "oAuthClientId": "52260048626-web.apps.googleusercontent.com",
   "recaptchaSiteKey": ""
 }

@@ -36,7 +36,10 @@ import { ReadingListEntry, SessionUser } from './authStore';
 import { ReadingStatus } from '../types/reading';
 
 const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+// Use named database if specified, otherwise use the default Firestore database
+export const db = firebaseConfig.firestoreDatabaseId && firebaseConfig.firestoreDatabaseId !== '(default)'
+  ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
+  : getFirestore(app);
 export const auth = getAuth(app);
 void setPersistence(auth, browserLocalPersistence).catch(() => {
   // Ignore if persistence is restricted in private browsing
