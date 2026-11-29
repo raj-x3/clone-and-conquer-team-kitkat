@@ -35,6 +35,7 @@ interface CurvedBookArchiveProps {
   onOpenLibrary?: () => void;
   onSwitchToGrid: () => void;
   onClearSearch: () => void;
+  onNavigate?: (path: string) => void;
 }
 
 const INK_CIRCLES: [number, number, number][] = [
@@ -80,6 +81,7 @@ export const CurvedBookArchive: React.FC<CurvedBookArchiveProps> = ({
   onOpenLibrary,
   onSwitchToGrid,
   onClearSearch,
+  onNavigate,
 }) => {
   const [inlineQuery, setInlineQuery] = useState(query);
   useEffect(() => {
@@ -1279,6 +1281,18 @@ export const CurvedBookArchive: React.FC<CurvedBookArchiveProps> = ({
                       </>
                     )}
                   </button>
+
+                  {/* Read Now button — only for FREE TO READ books */}
+                  {detailBook.accessType === 'FREE TO READ' && onNavigate && (
+                    <button
+                      type="button"
+                      onClick={() => onNavigate(`/read/${detailBook.id}`)}
+                      className="press-btn h-11 px-5 border border-[#2D6A4F] bg-[#2D6A4F] text-[#F3F0EA] ca-lbl inline-flex items-center gap-2 hover:bg-[#1f4d38] transition-colors cursor-pointer"
+                    >
+                      <BookOpen className="w-3.5 h-3.5" />
+                      <span>READ NOW</span>
+                    </button>
+                  )}
 
                   {isDetailSaved && onUpdateStatus && (
                     <select

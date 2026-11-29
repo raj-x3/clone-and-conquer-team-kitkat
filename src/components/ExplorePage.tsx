@@ -1144,6 +1144,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
               onOpenLibrary={() => onNavigate('/library')}
               onSwitchToGrid={() => setSearchViewMode('grid')}
               onClearSearch={clearSearchArchive}
+              onNavigate={onNavigate}
             />
           ) : (
             <div className="min-h-[calc(100vh-64px)] bg-[#ECE8E0] flex items-center justify-center px-5">
