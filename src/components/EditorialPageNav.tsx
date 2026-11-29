@@ -61,7 +61,7 @@ export const EditorialPageNav: React.FC<EditorialPageNavProps> = ({
           }}
           className="font-serif-editorial text-[24px] font-semibold tracking-[-0.02em] text-[#292723] whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#292723]"
         >
-          Folio Room
+          Node Leaf
         </a>
 
         {/* Zone 2: Concise single-line navigation links */}

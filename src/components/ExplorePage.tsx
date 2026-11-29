@@ -51,7 +51,7 @@ type SearchViewMode = 'archive' | 'grid';
 
 interface LocalMatchRef {
   id: string;
-  source: 'Folio Room';
+  source: 'Node Leaf';
   matchReason: string;
 }
 
@@ -63,7 +63,7 @@ interface BookSearchResponse {
   localMatches: LocalMatchRef[];
   externalBooks: ExploreBook[];
   sources: {
-    folioRoom: number;
+    nodeLeaf: number;
     openLibrary: number;
     googleBooks: number;
     gutenberg: number;
@@ -76,7 +76,7 @@ interface SearchArchiveState {
   aiSummary: string | null;
   books: ExploreBook[];
   sources: {
-    folioRoom: number;
+    nodeLeaf: number;
     openLibrary: number;
     googleBooks: number;
     gutenberg: number;
@@ -238,7 +238,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
     };
   }, []);
 
-  // Combined large catalogue (Curated Folio Room + extracted Open Library / Google Books / Gutenberg volumes)
+  // Combined large catalogue (Curated Node Leaf + extracted Open Library / Google Books / Gutenberg volumes)
   const combinedCatalogue = useMemo(() => {
     const seenIds = new Set(EXPLORE_CATALOGUE.map((b) => b.id));
     const extras = externalFeedBooks.filter((b) => !seenIds.has(b.id));
@@ -398,7 +398,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
             if (!book) return null;
             return {
               ...book,
-              source: 'Folio Room',
+              source: 'Node Leaf',
               matchReason: m.matchReason,
             };
           })
@@ -412,7 +412,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
           registerExternalBooks(externalList);
         }
 
-        // Interleave Folio Room + extracted library volumes for a balanced shelf
+        // Interleave Node Leaf + extracted library volumes for a balanced shelf
         const combinedResults: ExploreBook[] = [];
         const maxLen = Math.max(localResolved.length, externalList.length);
         for (let i = 0; i < maxLen; i++) {
@@ -428,7 +428,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
           aiSummary: payload.aiSummary || null,
           books: combinedResults,
           sources: payload.sources || {
-            folioRoom: localResolved.length,
+            nodeLeaf: localResolved.length,
             openLibrary: externalList.filter((b) => b.source === 'Open Library')
               .length,
             googleBooks: externalList.filter((b) => b.source === 'Google Books')
@@ -1082,7 +1082,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
               </div>
               <p className="font-serif-editorial text-[24px] leading-[1.25] text-[#141414]">
                 Extracting matching books from Open Library, Google Books,
-                Project Gutenberg &amp; Folio Room...
+                Project Gutenberg &amp; Node Leaf...
               </p>
               <button
                 type="button"
@@ -1219,7 +1219,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
                       </button>
                       <div className="mt-3">
                         <div className="text-[10.5px] uppercase tracking-[0.11em] text-[#77736C] truncate">
-                          {book.source || 'Folio Room'} · {book.year}
+                          {book.source || 'Node Leaf'} · {book.year}
                         </div>
                         <button
                           type="button"
@@ -1293,7 +1293,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
 
         {/* Full Browsable Multi-Library Books Grid (hidden whenever a search is active) */}
         {!isSearchFocused && (
-        <section aria-label="Folio Room Expanded Book Catalogue">
+        <section aria-label="Node Leaf Expanded Book Catalogue">
           <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6 pb-3 border-b border-[#E7E3DC]">
             <h2 className="font-serif-editorial font-semibold text-[26px] text-[#292723]">
               {searchArchive
@@ -1405,7 +1405,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
                           <div className="mt-4">
                             <div className="text-[11px] uppercase tracking-[0.11em] text-[#77736C] truncate">
                               {book.exploreCategories[0]} · {book.year} ·{' '}
-                              {book.source || 'Folio Room'}
+                              {book.source || 'Node Leaf'}
                             </div>
 
                             <button
@@ -1578,7 +1578,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
                     <div>
                       <dt className="text-[#77736C]">Source</dt>
                       <dd className="font-medium text-[#292723]">
-                        {detailBook.source || 'Folio Room'}
+                        {detailBook.source || 'Node Leaf'}
                       </dd>
                     </div>
                     <div>

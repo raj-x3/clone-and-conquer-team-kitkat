@@ -43,7 +43,7 @@ export const Section09Faq: React.FC = () => {
               className="mt-4 text-[14.5px] leading-[1.68] text-[#77736C]"
             >
               Clear answers about what works locally in your browser today, how
-              offline storage behaves, and what Folio Room intentionally avoids.
+              offline storage behaves, and what Node Leaf intentionally avoids.
             </motion.p>
             <EditorialRule className="mt-6" />
           </div>

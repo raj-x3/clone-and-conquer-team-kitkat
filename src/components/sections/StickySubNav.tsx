@@ -91,7 +91,7 @@ export const StickySubNav: React.FC<StickySubNavProps> = ({
           href="#hero-stage"
           className="font-serif-editorial text-[22px] font-semibold tracking-[-0.02em] text-[#292723] whitespace-nowrap shrink-0 flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#292723]"
         >
-          <span>Folio Room</span>
+          <span>Node Leaf</span>
           <ArrowUp className="w-3.5 h-3.5 text-[#77736C]" />
         </a>
 

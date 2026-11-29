@@ -96,8 +96,8 @@ export const FocusPanel: React.FC<FocusPanelProps> = ({
   const handleShareNote = async () => {
     const firstPassage = entry.passages[0]?.quote;
     const summary = firstPassage
-      ? `"${firstPassage}" — ${book.title} by ${book.author} (via Folio Room)`
-      : `${book.title} by ${book.author} — Reading Together on Folio Room`;
+      ? `"${firstPassage}" — ${book.title} by ${book.author} (via Node Leaf)`
+      : `${book.title} by ${book.author} — Reading Together on Node Leaf`;
     try {
       await navigator.clipboard.writeText(summary);
       onShowToast('Reading note copied to share.');

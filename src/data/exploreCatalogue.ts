@@ -30,7 +30,7 @@ export type ExploreMood =
 export type PrimaryBookType = 'Fiction' | 'Nonfiction';
 
 export type BookSource =
-  | 'Folio Room'
+  | 'Node Leaf'
   | 'Open Library'
   | 'Google Books'
   | 'Project Gutenberg'
@@ -1145,7 +1145,7 @@ function enrichWithLocalCatalogueRecord(book: ExploreBook): ExploreBook {
     rightsStatus: rec.rightsStatus,
     accessType: rec.accessType,
     sourceMeta: rec.source,
-    source: rec.contentAvailable ? 'Project Gutenberg' : book.source || 'Folio Room',
+    source: rec.contentAvailable ? 'Project Gutenberg' : book.source || 'Node Leaf',
     // Preserve clean metadata without fabricated ISBNs for books.json entries
     isbn: undefined,
   };

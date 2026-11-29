@@ -295,7 +295,7 @@ export const Section10Closing: React.FC = () => {
               transition={{ duration: 0.65, ease: EDITORIAL_EASE }}
               className="text-[11.5px] font-medium tracking-[0.18em] uppercase text-[#77736C]"
             >
-              Folio Room · Keep Your Reading Life Close
+              Node Leaf · Keep Your Reading Life Close
             </motion.div>
 
             <ClipTextLines
@@ -415,7 +415,7 @@ export const Section10Closing: React.FC = () => {
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-[13px] text-[#77736C]">
         <div className="flex items-baseline gap-4">
           <span className="font-serif-editorial text-[22px] font-semibold text-[#292723]">
-            Folio Room
+            Node Leaf
           </span>
           <span>A personal space for your reading life.</span>
         </div>

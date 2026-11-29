@@ -215,7 +215,7 @@ class AppErrorBoundary extends React.Component<
         <div className="min-h-screen bg-[#F7F5F0] text-[#292723] flex items-center justify-center p-6">
           <div className="max-w-[480px] w-full bg-[#FFFFFF] border border-[#E7E3DC] p-8">
             <div className="text-[11px] uppercase tracking-[0.14em] text-[#77736C]">
-              Folio Room
+              Node Leaf
             </div>
             <h1 className="font-serif-editorial font-semibold text-[32px] leading-[1.08] mt-2">
               Something interrupted the page.
@@ -1753,7 +1753,7 @@ function AppContent() {
         />
 
         {/* PRESERVED 100VH 3D BOOK-ORBIT HERO */}
-        <section id="hero-stage" ref={heroStageRef} aria-label="Folio Room 3D Book Shelf">
+        <section id="hero-stage" ref={heroStageRef} aria-label="Node Leaf 3D Book Shelf">
           {/* Top Navigation */}
           <TopBar
             books={BOOKS}
@@ -1932,7 +1932,7 @@ function AppContent() {
                             : '#141414',
                       }}
                     >
-                      Folio Room
+                      Node Leaf
                     </div>
                   </div>
                 </div>

@@ -240,7 +240,7 @@ function CompletionOverlay({ title, author, completedAt, settings, onUndo, onClo
         style={{ background: theme.bg, color: theme.text, border: `1px solid ${theme.border}` }}
       >
         <div className="text-[11px] uppercase tracking-[0.18em] mb-4" style={{ color: theme.mute }}>
-          Folio Room · Reading Complete
+          Node Leaf · Reading Complete
         </div>
         <div className="text-5xl mb-4">📖</div>
         <h2 className="font-serif-editorial font-semibold text-[32px] leading-[1.1] mb-2">

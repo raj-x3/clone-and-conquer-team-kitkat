@@ -451,7 +451,7 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
           />
           <p className="mt-4 text-[15.5px] leading-[1.65] text-[#77736C] max-w-[54ch]">
             {currentUser
-              ? 'Read free public-domain books inside Folio Room. Progress tracks automatically as you turn pages.'
+              ? 'Read free public-domain books inside Node Leaf. Progress tracks automatically as you turn pages.'
               : 'Sign in or create an account to save books and track your reading progress.'}
           </p>
         </div>
@@ -780,7 +780,7 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
                   Optional Plain-Text File (.txt) for In-Browser Reading
                 </label>
                 <p className="text-[12px] text-[#77736C] mb-3">
-                  Attach a `.txt` file to read it in Folio Room with automatic page tracking. Leave empty to add as a Tracking-Only book.
+                  Attach a `.txt` file to read it in Node Leaf with automatic page tracking. Leave empty to add as a Tracking-Only book.
                 </p>
                 <label className="inline-flex items-center gap-2 px-3.5 py-2 border border-[#E7E3DC] bg-[#FFFFFF] hover:border-[#292723] text-[12.5px] font-medium text-[#292723] cursor-pointer">
                   <Upload className="w-3.5 h-3.5" />

@@ -529,8 +529,8 @@ export const QUOTE_COLLECTIONS = [
 
 export const FAQ_ITEMS = [
   {
-    q: 'What is Folio Room?',
-    a: 'Folio Room is a personal space for your reading life—combining book discovery, reading progress, personal reading memories (why you saved a title and who recommended it), saved passages, and thoughtful reader circles in one quiet editorial workspace.',
+    q: 'What is Node Leaf?',
+    a: 'Node Leaf is a personal space for your reading life—combining book discovery, reading progress, personal reading memories (why you saved a title and who recommended it), saved passages, and thoughtful reader circles in one quiet editorial workspace.',
   },
   {
     q: 'How do I track books?',
@@ -542,7 +542,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'How does offline library access work?',
-    a: 'Folio Room caches its app shell via a Service Worker and persists your shelf, reading memories, passages, goals, and queued progress updates in browser IndexedDB. When connectivity returns, queued updates synchronize cleanly. Offline storage covers your personal metadata, notes, quotes, and progress—never copyrighted full-text novels.',
+    a: 'Node Leaf caches its app shell via a Service Worker and persists your shelf, reading memories, passages, goals, and queued progress updates in browser IndexedDB. When connectivity returns, queued updates synchronize cleanly. Offline storage covers your personal metadata, notes, quotes, and progress—never copyrighted full-text novels.',
   },
   {
     q: 'Can I discover and connect with other readers?',
@@ -554,7 +554,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'Is the platform free?',
-    a: 'This Folio Room interactive reading space runs completely free as a local browser demonstration with no sign-up wall or paid subscription required.',
+    a: 'This Node Leaf interactive reading space runs completely free as a local browser demonstration with no sign-up wall or paid subscription required.',
   },
   {
     q: 'Can I use it on mobile?',

@@ -502,7 +502,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
           <div className="mt-7 pt-5 border-t border-[#E7E3DC] flex flex-wrap items-center justify-between gap-2 text-[13px] text-[#77736C]">
             <span>
               {mode === 'signin'
-                ? 'New to Folio Room?'
+                ? 'New to Node Leaf?'
                 : 'Already have an account?'}
             </span>
             <a

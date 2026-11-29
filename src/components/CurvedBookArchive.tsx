@@ -20,7 +20,7 @@ interface CurvedBookArchiveProps {
   detectedEmotions: string[];
   aiSummary: string | null;
   sources: {
-    folioRoom: number;
+    nodeLeaf: number;
     openLibrary: number;
     googleBooks: number;
     gutenberg: number;
@@ -849,7 +849,7 @@ export const CurvedBookArchive: React.FC<CurvedBookArchiveProps> = ({
               : `QUERY: “${query.toUpperCase()}”`}
           </span>
           <span className="hidden xl:inline text-[10px] uppercase tracking-[0.12em] text-[#6D6A63]">
-            Folio ({sources.folioRoom}) · Open Library ({sources.openLibrary}) ·
+            Folio ({sources.nodeLeaf}) · Open Library ({sources.openLibrary}) ·
             Google ({sources.googleBooks}) · Gutenberg ({sources.gutenberg})
           </span>
         </div>
@@ -1187,7 +1187,7 @@ export const CurvedBookArchive: React.FC<CurvedBookArchiveProps> = ({
           </button>
 
           <div className="ca-detail-brand ca-lbl hidden sm:flex items-center gap-3 text-[#1F3FB0]">
-            <span>FOLIO ROOM</span>
+            <span>NODE LEAF</span>
             <span className="w-8 h-[1px] bg-[#1F3FB0]" />
             <span>{detailBook.source?.toUpperCase() || 'CURATED ARCHIVE'}</span>
           </div>
@@ -1198,7 +1198,7 @@ export const CurvedBookArchive: React.FC<CurvedBookArchiveProps> = ({
               <div className="ca-mask">
                 <div className="ca-detail-rise ca-lbl text-[#1F3FB0]">
                   FIRST PAGE &amp; DESCRIPTION ·{' '}
-                  {detailBook.source?.toUpperCase() || 'FOLIO ROOM'}
+                  {detailBook.source?.toUpperCase() || 'NODE LEAF'}
                 </div>
               </div>
 
