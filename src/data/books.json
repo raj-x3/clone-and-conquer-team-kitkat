@@ -1,0 +1,464 @@
+[
+  {
+    "id": "pride-and-prejudice",
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "cover": "/src/assets/images/cover_persuasion_1795933142837.jpg",
+    "description": "Sparkling conversation, social comedy and hard-won humility unfold between Elizabeth Bennet and Mr. Darcy across drawing rooms in rural Hertfordshire.",
+    "genre": [
+      "classical literature",
+      "fiction",
+      "romance",
+      "literary fiction"
+    ],
+    "moods": [
+      "funny",
+      "uplifting",
+      "emotional"
+    ],
+    "pace": "medium",
+    "publicationYear": 1813,
+    "contentFile": "/books/pride-and-prejudice.txt",
+    "contentAvailable": true,
+    "rightsStatus": "verified-public-domain",
+    "accessType": "FREE TO READ",
+    "source": {
+      "name": "Project Gutenberg #1342 (GITenberg archive)",
+      "url": "https://www.gutenberg.org/ebooks/1342",
+      "license": "Public domain (author died 1817; >100 years post-mortem worldwide)",
+      "attribution": "Public-domain text from Project Gutenberg #1342, cleaned of distributor headers for in-browser reading."
+    }
+  },
+  {
+    "id": "persuasion",
+    "title": "Persuasion",
+    "author": "Jane Austen",
+    "cover": "/src/assets/images/cover_persuasion_1795933142837.jpg",
+    "description": "Eight years after breaking off an engagement under family pressure, Anne Elliot meets Captain Wentworth again—older, quieter and changed by time.",
+    "genre": [
+      "classical literature",
+      "fiction",
+      "romance",
+      "literary fiction"
+    ],
+    "moods": [
+      "emotional",
+      "uplifting",
+      "relaxing"
+    ],
+    "pace": "slow",
+    "publicationYear": 1817,
+    "contentFile": "/books/persuasion.txt",
+    "contentAvailable": true,
+    "rightsStatus": "verified-public-domain",
+    "accessType": "FREE TO READ",
+    "source": {
+      "name": "Project Gutenberg #105 (GITenberg archive)",
+      "url": "https://www.gutenberg.org/ebooks/105",
+      "license": "Public domain (author died 1817; >100 years post-mortem worldwide)",
+      "attribution": "Public-domain text from Project Gutenberg #105, cleaned of distributor headers for in-browser reading."
+    }
+  },
+  {
+    "id": "frankenstein",
+    "title": "Frankenstein",
+    "author": "Mary Shelley",
+    "cover": "/src/assets/images/cover_secret_history_1795933142672.jpg",
+    "description": "Written when Shelley was eighteen, the haunting chronicle of Victor Frankenstein and the articulate creature left to reckon with abandonment.",
+    "genre": [
+      "classical literature",
+      "science fiction",
+      "literary fiction",
+      "fiction"
+    ],
+    "moods": [
+      "dark",
+      "emotional",
+      "thought-provoking"
+    ],
+    "pace": "medium",
+    "publicationYear": 1818,
+    "contentFile": "/books/frankenstein.txt",
+    "contentAvailable": true,
+    "rightsStatus": "verified-public-domain",
+    "accessType": "FREE TO READ",
+    "source": {
+      "name": "Project Gutenberg #84 (GITenberg archive)",
+      "url": "https://www.gutenberg.org/ebooks/84",
+      "license": "Public domain (author died 1851; >100 years post-mortem worldwide)",
+      "attribution": "Public-domain text from Project Gutenberg #84, cleaned of distributor headers for in-browser reading."
+    }
+  },
+  {
+    "id": "a-tale-of-two-cities",
+    "title": "A Tale of Two Cities",
+    "author": "Charles Dickens",
+    "cover": "/src/assets/images/cover_invisible_cities_1795933142221.jpg",
+    "description": "Set between London and Paris before and during the French Revolution, following Lucie Manette, Charles Darnay and Sydney Carton across sacrifice and upheaval.",
+    "genre": [
+      "classical literature",
+      "history",
+      "literary fiction",
+      "fiction"
+    ],
+    "moods": [
+      "emotional",
+      "dark",
+      "thought-provoking"
+    ],
+    "pace": "medium",
+    "publicationYear": 1859,
+    "contentFile": "/books/a-tale-of-two-cities.txt",
+    "contentAvailable": true,
+    "rightsStatus": "verified-public-domain",
+    "accessType": "FREE TO READ",
+    "source": {
+      "name": "Project Gutenberg #98 (GITenberg archive)",
+      "url": "https://www.gutenberg.org/ebooks/98",
+      "license": "Public domain (author died 1870; >100 years post-mortem worldwide)",
+      "attribution": "Public-domain text from Project Gutenberg #98, cleaned of distributor headers for in-browser reading."
+    }
+  },
+  {
+    "id": "alices-adventures-in-wonderland",
+    "title": "Alice's Adventures in Wonderland",
+    "author": "Lewis Carroll",
+    "cover": "/src/assets/images/cover_piranesi_1795933141051.jpg",
+    "description": "Following a hurried white rabbit down a burrow, Alice tumbles into a dreamworld of shifting logic, tea parties and unforgettable wordplay.",
+    "genre": [
+      "classical literature",
+      "fantasy",
+      "fiction"
+    ],
+    "moods": [
+      "funny",
+      "adventurous",
+      "mysterious"
+    ],
+    "pace": "fast",
+    "publicationYear": 1865,
+    "contentFile": "/books/alices-adventures-in-wonderland.txt",
+    "contentAvailable": true,
+    "rightsStatus": "verified-public-domain",
+    "accessType": "FREE TO READ",
+    "source": {
+      "name": "Project Gutenberg #11 (GITenberg archive)",
+      "url": "https://www.gutenberg.org/ebooks/11",
+      "license": "Public domain (author died 1898; >100 years post-mortem worldwide)",
+      "attribution": "Public-domain text from Project Gutenberg #11, cleaned of distributor headers for in-browser reading."
+    }
+  },
+  {
+    "id": "the-moonstone",
+    "title": "The Moonstone",
+    "author": "Wilkie Collins",
+    "cover": "/src/assets/images/cover_braiding_sweetgrass_1795933143620.jpg",
+    "description": "When a yellow diamond vanishes from a Yorkshire country house, Sergeant Cuff follows a trail of shifting testimonies in an early landmark of detective fiction.",
+    "genre": [
+      "classical literature",
+      "mystery & thriller",
+      "fiction"
+    ],
+    "moods": [
+      "mysterious",
+      "adventurous"
+    ],
+    "pace": "medium",
+    "publicationYear": 1868,
+    "contentFile": "/books/the-moonstone.txt",
+    "contentAvailable": true,
+    "rightsStatus": "verified-public-domain",
+    "accessType": "FREE TO READ",
+    "source": {
+      "name": "Project Gutenberg #155 (GITenberg archive)",
+      "url": "https://www.gutenberg.org/ebooks/155",
+      "license": "Public domain (author died 1889; >100 years post-mortem worldwide)",
+      "attribution": "Public-domain text from Project Gutenberg #155, cleaned of distributor headers for in-browser reading."
+    }
+  },
+  {
+    "id": "treasure-island",
+    "title": "Treasure Island",
+    "author": "Robert Louis Stevenson",
+    "cover": "/src/assets/images/cover_invisible_cities_1795933142221.jpg",
+    "description": "Young Jim Hawkins sets sail aboard the Hispaniola with an old sea chest's tattered map, crossing paths with Long John Silver in a classic tale of sea-faring adventure.",
+    "genre": [
+      "classical literature",
+      "fiction"
+    ],
+    "moods": [
+      "adventurous",
+      "mysterious"
+    ],
+    "pace": "fast",
+    "publicationYear": 1883,
+    "contentFile": "/books/treasure-island.txt",
+    "contentAvailable": true,
+    "rightsStatus": "verified-public-domain",
+    "accessType": "FREE TO READ",
+    "source": {
+      "name": "Project Gutenberg #120 (GITenberg archive)",
+      "url": "https://www.gutenberg.org/ebooks/120",
+      "license": "Public domain (author died 1894; >100 years post-mortem worldwide)",
+      "attribution": "Public-domain text from Project Gutenberg #120, cleaned of distributor headers for in-browser reading."
+    }
+  },
+  {
+    "id": "the-time-machine",
+    "title": "The Time Machine",
+    "author": "H.G. Wells",
+    "cover": "/src/assets/images/cover_just_kids_1795933143697.jpg",
+    "description": "An English inventor journeys across millennia into a distant future of sunlit gardens and subterranean shadows, pioneering modern time-travel fiction.",
+    "genre": [
+      "classical literature",
+      "science fiction",
+      "fiction"
+    ],
+    "moods": [
+      "thought-provoking",
+      "adventurous",
+      "dark"
+    ],
+    "pace": "fast",
+    "publicationYear": 1895,
+    "contentFile": "/books/the-time-machine.txt",
+    "contentAvailable": true,
+    "rightsStatus": "verified-public-domain",
+    "accessType": "FREE TO READ",
+    "source": {
+      "name": "Project Gutenberg #35 (GITenberg archive)",
+      "url": "https://www.gutenberg.org/ebooks/35",
+      "license": "Public domain (author died 1946; expired copyright term >75 years in US, UK, EU & India)",
+      "attribution": "Public-domain text from Project Gutenberg #35, cleaned of distributor headers for in-browser reading."
+    }
+  },
+  {
+    "id": "dracula",
+    "title": "Dracula",
+    "author": "Bram Stoker",
+    "cover": "/src/assets/images/cover_secret_history_1795933142672.jpg",
+    "description": "Told through journals, letters and ship logs, Jonathan Harker and Van Helsing confront an ancient Transylvanian count arriving on English shores.",
+    "genre": [
+      "classical literature",
+      "mystery & thriller",
+      "fiction"
+    ],
+    "moods": [
+      "dark",
+      "mysterious",
+      "adventurous"
+    ],
+    "pace": "medium",
+    "publicationYear": 1897,
+    "contentFile": "/books/dracula.txt",
+    "contentAvailable": true,
+    "rightsStatus": "verified-public-domain",
+    "accessType": "FREE TO READ",
+    "source": {
+      "name": "Project Gutenberg #345 (GITenberg archive)",
+      "url": "https://www.gutenberg.org/ebooks/345",
+      "license": "Public domain (author died 1912; >100 years post-mortem worldwide)",
+      "attribution": "Public-domain text from Project Gutenberg #345, cleaned of distributor headers for in-browser reading."
+    }
+  },
+  {
+    "id": "the-wonderful-wizard-of-oz",
+    "title": "The Wonderful Wizard of Oz",
+    "author": "L. Frank Baum",
+    "cover": "/src/assets/images/cover_piranesi_1795933141051.jpg",
+    "description": "Swept from the Kansas prairie by a cyclone, Dorothy follows the yellow brick road with a Scarecrow, Tin Woodman and Lion in search of home.",
+    "genre": [
+      "classical literature",
+      "fantasy",
+      "fiction"
+    ],
+    "moods": [
+      "uplifting",
+      "adventurous",
+      "relaxing"
+    ],
+    "pace": "fast",
+    "publicationYear": 1900,
+    "contentFile": "/books/the-wonderful-wizard-of-oz.txt",
+    "contentAvailable": true,
+    "rightsStatus": "verified-public-domain",
+    "accessType": "FREE TO READ",
+    "source": {
+      "name": "Project Gutenberg #55 (GITenberg archive)",
+      "url": "https://www.gutenberg.org/ebooks/55",
+      "license": "Public domain (author died 1919; >100 years post-mortem worldwide)",
+      "attribution": "Public-domain text from Project Gutenberg #55, cleaned of distributor headers for in-browser reading."
+    }
+  },
+  {
+    "id": "hound-of-the-baskervilles",
+    "title": "The Hound of the Baskervilles",
+    "author": "Arthur Conan Doyle",
+    "cover": "/src/assets/images/cover_secret_history_1795933142672.jpg",
+    "description": "Sherlock Holmes and Dr. Watson investigate an ancient Dartmoor family curse where lantern light flickers across fog-drenched bogs.",
+    "genre": [
+      "classical literature",
+      "mystery & thriller",
+      "fiction"
+    ],
+    "moods": [
+      "mysterious",
+      "dark",
+      "adventurous"
+    ],
+    "pace": "fast",
+    "publicationYear": 1902,
+    "contentFile": "/books/hound-of-the-baskervilles.txt",
+    "contentAvailable": true,
+    "rightsStatus": "verified-public-domain",
+    "accessType": "FREE TO READ",
+    "source": {
+      "name": "Project Gutenberg #2852 (GITenberg archive)",
+      "url": "https://www.gutenberg.org/ebooks/2852",
+      "license": "Public domain (author died 1930; >95 years post-mortem, worldwide public domain)",
+      "attribution": "Public-domain text from Project Gutenberg #2852, cleaned of distributor headers for in-browser reading."
+    }
+  },
+  {
+    "id": "the-secret-garden",
+    "title": "The Secret Garden",
+    "author": "Frances Hodgson Burnett",
+    "cover": "/src/assets/images/cover_braiding_sweetgrass_1795933143620.jpg",
+    "description": "Inside a sprawling Yorkshire manor, lonely Mary Lennox discovers a rusted key beneath ivy and coaxes an overgrown walled garden—and two households—back to life.",
+    "genre": [
+      "classical literature",
+      "fiction",
+      "fantasy"
+    ],
+    "moods": [
+      "relaxing",
+      "uplifting",
+      "mysterious"
+    ],
+    "pace": "slow",
+    "publicationYear": 1911,
+    "contentFile": "/books/the-secret-garden.txt",
+    "contentAvailable": true,
+    "rightsStatus": "verified-public-domain",
+    "accessType": "FREE TO READ",
+    "source": {
+      "name": "Project Gutenberg #113 (GITenberg archive)",
+      "url": "https://www.gutenberg.org/ebooks/113",
+      "license": "Public domain (author died 1924; >100 years post-mortem worldwide)",
+      "attribution": "Public-domain text from Project Gutenberg #113, cleaned of distributor headers for in-browser reading."
+    }
+  },
+  {
+    "id": "piranesi",
+    "title": "Piranesi",
+    "author": "Susanna Clarke",
+    "cover": "/src/assets/images/cover_piranesi_1795933141051.jpg",
+    "description": "Inside an infinite House of tiled halls and crashing tides, a solitary scholar maps the statues and uncovers the quiet truth of his own memory.",
+    "genre": [
+      "fiction",
+      "fantasy",
+      "literary fiction"
+    ],
+    "moods": [
+      "mysterious",
+      "thought-provoking",
+      "adventurous"
+    ],
+    "pace": "medium",
+    "publicationYear": 2020,
+    "contentFile": null,
+    "contentAvailable": false,
+    "rightsStatus": "tracking-only",
+    "accessType": "TRACKING ONLY",
+    "source": {
+      "name": "Publisher Edition (Copyrighted)",
+      "url": "https://openlibrary.org/works/OL20944625W",
+      "license": "All rights reserved — shelf tracking & notes only",
+      "attribution": "Metadata entry for personal shelf tracking; full text is not bundled."
+    }
+  },
+  {
+    "id": "the-secret-history",
+    "title": "The Secret History",
+    "author": "Donna Tartt",
+    "cover": "/src/assets/images/cover_secret_history_1795933142672.jpg",
+    "description": "Six classics students at a snowbound Vermont college cross a moral boundary they cannot unmake, told backward from the confession on page one.",
+    "genre": [
+      "mystery & thriller",
+      "literary fiction"
+    ],
+    "moods": [
+      "dark",
+      "mysterious",
+      "emotional",
+      "thought-provoking"
+    ],
+    "pace": "slow",
+    "publicationYear": 1992,
+    "contentFile": null,
+    "contentAvailable": false,
+    "rightsStatus": "tracking-only",
+    "accessType": "TRACKING ONLY",
+    "source": {
+      "name": "Publisher Edition (Copyrighted)",
+      "url": "https://openlibrary.org/works/OL2624267W",
+      "license": "All rights reserved — shelf tracking & notes only",
+      "attribution": "Metadata entry for personal shelf tracking; full text is not bundled."
+    }
+  },
+  {
+    "id": "braiding-sweetgrass",
+    "title": "Braiding Sweetgrass",
+    "author": "Robin Wall Kimmerer",
+    "cover": "/src/assets/images/cover_braiding_sweetgrass_1795933143620.jpg",
+    "description": "A botanist and Citizen Potawatomi scholar weaves Indigenous wisdom with plant science to ask what it means to live in reciprocity with the living world.",
+    "genre": [
+      "nonfiction",
+      "psychology & self-help"
+    ],
+    "moods": [
+      "uplifting",
+      "thought-provoking",
+      "relaxing"
+    ],
+    "pace": "slow",
+    "publicationYear": 2013,
+    "contentFile": null,
+    "contentAvailable": false,
+    "rightsStatus": "tracking-only",
+    "accessType": "TRACKING ONLY",
+    "source": {
+      "name": "Publisher Edition (Copyrighted)",
+      "url": "https://openlibrary.org/works/OL16811548W",
+      "license": "All rights reserved — shelf tracking & notes only",
+      "attribution": "Metadata entry for personal shelf tracking; full text is not bundled."
+    }
+  },
+  {
+    "id": "the-remains-of-the-day",
+    "title": "The Remains of the Day",
+    "author": "Kazuo Ishiguro",
+    "cover": "/src/assets/images/cover_just_kids_1795933143697.jpg",
+    "description": "A head butler drives across the English countryside in 1956, piecing together decades of quiet duty, unspoken devotion and a life measured in service.",
+    "genre": [
+      "fiction",
+      "literary fiction"
+    ],
+    "moods": [
+      "emotional",
+      "thought-provoking"
+    ],
+    "pace": "slow",
+    "publicationYear": 1989,
+    "contentFile": null,
+    "contentAvailable": false,
+    "rightsStatus": "tracking-only",
+    "accessType": "TRACKING ONLY",
+    "source": {
+      "name": "Publisher Edition (Copyrighted)",
+      "url": "https://openlibrary.org/works/OL59037W",
+      "license": "All rights reserved — shelf tracking & notes only",
+      "attribution": "Metadata entry for personal shelf tracking; full text is not bundled."
+    }
+  }
+]

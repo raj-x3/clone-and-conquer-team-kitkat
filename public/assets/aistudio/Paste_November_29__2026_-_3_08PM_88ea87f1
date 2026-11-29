@@ -1,0 +1,1028 @@
+# COMPLETE READING PLATFORM IMPLEMENTATION
+## FREE BOOK LIBRARY + BUILT-IN EBOOK READER + AUTOMATIC PAGE TRACKING + PERSONAL LIBRARY
+
+We are evolving our existing reading-platform application into a fully functional digital reading platform.
+
+The application must allow users to discover books, add them to their personal library, read legally available full-text books directly on our website, and automatically track their reading progress through actual page-turn interactions.
+
+This is not simply a book catalogue or a reading-tracker dashboard.
+
+The user must be able to open a book, read it inside our application, turn pages, close the reader, return later, and continue from precisely where they stopped.
+
+The system must automatically calculate:
+
+- Current digital page.
+- Total digital pages.
+- Furthest page reached.
+- Reading progress percentage.
+- Current chapter.
+- Reading completion status.
+- Reading history.
+- Bookmarks and saved passages.
+
+**ABSOLUTELY NO MANUAL PAGE-PROGRESS INPUT.**
+
+The page-tracking algorithm is one of the most important requirements of this implementation.
+
+==================================================
+# 0. INSPECT THE EXISTING PROJECT FIRST
+==================================================
+
+Before changing anything, inspect:
+
+- Existing framework and project structure.
+- Existing routes.
+- Existing components.
+- Existing authentication system.
+- Existing catalogue implementation.
+- Existing data storage.
+- Existing animation libraries.
+- Existing reading journal and Notes & Highlights functionality.
+
+Extend the existing architecture.
+
+Do not build a separate disconnected application.
+
+## PROTECTED COMPONENTS
+
+Preserve these existing components:
+
+1. TOP HERO:
+   - Existing 3D orbiting-book animation.
+   - Book physics.
+   - Cursor interactions.
+   - Intro animation.
+   - Search and category behaviour.
+   - All existing transitions.
+
+2. NOTES & HIGHLIGHTS:
+   - Existing automatic infinite passage carousel.
+   - Synchronized changing book photographs.
+   - Existing animation timing and behaviour.
+
+3. FINAL CLOSING SECTION:
+   - Existing headline.
+   - Photographic composition.
+   - Scroll animation.
+   - CTA.
+   - Footer.
+
+Do not unnecessarily modify these protected components.
+
+Only integrate new data and functionality without changing their established appearance or animations.
+
+==================================================
+# 1. NEW PRODUCT EXPERIENCE
+==================================================
+
+Implement this complete flow:
+
+LANDING PAGE
+     |
+     v
+EXPLORE BOOKS
+     |
+     v
+SELECT A BOOK
+     |
+     v
+BOOK DETAILS
+     |
+     v
+ADD TO MY LIBRARY
+     |
+     v
+AUTHENTICATION IF REQUIRED
+     |
+     v
+OPEN BOOK
+     |
+     v
+READ INSIDE OUR WEBSITE
+     |
+     v
+TURN PAGES
+     |
+     v
+AUTOMATIC PROGRESS TRACKING
+     |
+     v
+CLOSE AND RETURN LATER
+     |
+     v
+CONTINUE FROM SAVED POSITION
+     |
+     v
+COMPLETE THE BOOK
+
+Every step must be functional.
+
+==================================================
+# 2. LOCAL BOOK CATALOGUE — BOOKS.JSON
+==================================================
+
+For this 10-hour hackathon, use a local structured JSON catalogue.
+
+Create:
+
+`src/data/books.json`
+
+If the existing project uses another suitable data directory, follow that structure.
+
+Seed approximately 10–15 books.
+
+Prioritize books that are genuinely available for full-text reading and lawful redistribution in the target deployment jurisdictions.
+
+Possible classic titles to investigate:
+
+- Pride and Prejudice.
+- Frankenstein.
+- Dracula.
+- Alice's Adventures in Wonderland.
+- The Adventures of Sherlock Holmes.
+- The Time Machine.
+- The Secret Garden.
+- Treasure Island.
+- A Tale of Two Cities.
+- The Wonderful Wizard of Oz.
+
+These are candidates, not automatic copyright-clearance approvals.
+
+Verify the specific text, edition, translation and applicable redistribution rights before including it.
+
+We need at least 8–10 complete, legally usable reading texts for the prototype demonstration.
+
+### BOOK METADATA STRUCTURE
+
+Use the following structure:
+
+```json
+[
+  {
+    "id": "pride-and-prejudice",
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "cover": "/assets/books/pride-and-prejudice.webp",
+    "description": "A classic novel exploring love, social expectations and personal judgement.",
+    "genre": ["classic", "romance"],
+    "moods": ["romantic", "reflective"],
+    "pace": "medium",
+    "publicationYear": 1813,
+    "contentFile": "/books/pride-and-prejudice.txt",
+    "contentAvailable": true,
+    "rightsStatus": "verified-public-domain",
+    "source": {
+      "name": "Verified text source",
+      "url": "SOURCE_URL",
+      "license": "Applicable licence or public-domain status",
+      "attribution": "Required attribution"
+    }
+  }
+]
+```
+
+This is the structure, not verified metadata for every field.
+
+Do not invent ISBNs, ratings, review counts or popularity statistics.
+
+### FULL TEXT STORAGE
+
+Store each book's actual complete text separately.
+
+Example:
+
+- `public/books/pride-and-prejudice.txt`
+- `public/books/frankenstein.txt`
+- `public/books/dracula.txt`
+
+Do not store complete book texts inside localStorage.
+
+Do not depend on an external API to retrieve complete text every time a reader opens a book.
+
+The core reading experience must work without an external book API.
+
+Use appropriate local bundled assets.
+
+### COPYRIGHT AND ATTRIBUTION
+
+Only include full texts when their applicable redistribution rights are verified.
+
+Preserve attribution and source information.
+
+Do not assume that an older publication is automatically free of copyright restrictions in India or every country.
+
+Do not include copyrighted modern books just because their covers or metadata can be found online.
+
+If a book is not available for full-text reading, it can still be listed as a tracking-only book.
+
+Clearly distinguish:
+
+- FREE TO READ.
+- TRACKING ONLY.
+- PREVIEW ONLY.
+
+==================================================
+# 3. EXPLORE BOOKS PAGE
+==================================================
+
+Create or extend the route:
+
+`/explore`
+
+The page should retain our established premium editorial identity.
+
+Include:
+
+- Search by book title or author.
+- Fiction and nonfiction categories.
+- Romance.
+- Mystery and thriller.
+- Fantasy.
+- Science fiction.
+- Biography.
+- History.
+- Psychology and self-help.
+- Poetry.
+- Classical literature.
+
+Include mood and pace filters.
+
+Display beautiful, accurate book covers.
+
+Cards should support:
+
+- View Details.
+- Add to My Library.
+- Read Now, when complete text is available.
+
+Use smooth FLIP-style layout transitions when categories change.
+
+Cards should rearrange naturally.
+
+Do not abruptly replace the entire book grid.
+
+Clearly distinguish books with complete readable content from books that are only available for tracking.
+
+Maintain the existing design system and authentication flow.
+
+==================================================
+# 4. BUILT-IN READER — THE CORE FEATURE
+==================================================
+
+Create a dedicated reader route:
+
+`/read/:bookId`
+
+Users must be able to read the complete bundled text directly on our website.
+
+The reader should feel like a premium digital reading environment.
+
+### READER DESIGN
+
+Use:
+
+- Warm ivory or white page background.
+- Dark charcoal text.
+- Elegant serif book typography.
+- Generous line spacing.
+- Comfortable reading width.
+- Proper paragraph spacing.
+- Clear chapter headings.
+- Minimal interface controls.
+
+Avoid unnecessary dashboard cards, excessive buttons and distracting visual effects.
+
+Reading comfort is more important than animation.
+
+### READER HEADER
+
+Include:
+
+- Back to Library.
+- Book title.
+- Author.
+- Current digital page.
+- Total digital pages.
+- Bookmark action.
+- Reading settings.
+
+Use a minimal sticky header where appropriate.
+
+### READER CONTENT
+
+Display:
+
+- Current chapter.
+- Actual book text.
+- Paragraphs and headings.
+- Proper reading typography.
+- Chapter navigation.
+
+Implement a real paginated reading experience.
+
+Include:
+- Previous Page.
+- Next Page.
+- Current Page / Total Pages.
+
+These are navigation controls, NOT manual progress-entry fields.
+
+==================================================
+# 5. CRITICAL — AUTOMATIC PAGE TRACKING ALGORITHM
+==================================================
+
+THIS SECTION IS NON-NEGOTIABLE.
+
+I DO NOT WANT USERS TO MANUALLY ENTER OR UPDATE THEIR READING PROGRESS.
+
+Remove all manual page-tracking interfaces for books that have complete readable content.
+
+Do not include:
+
+- "Enter current page" fields.
+- "Update page number" forms.
+- Manual percentage sliders.
+- Editable page counters.
+- Buttons that let users arbitrarily set their reading completion percentage.
+- Fake progress-increment buttons.
+
+The actual reader must determine the user's progress automatically.
+
+## A. IMPLEMENT A REAL PAGINATION ENGINE
+
+When a book is opened:
+
+1. Load its actual book text.
+2. Identify chapters and paragraphs.
+3. Normalize the content without changing its meaning.
+4. Divide the content into readable pages using the actual reader container dimensions.
+5. Preserve paragraph and chapter boundaries whenever possible.
+6. Split unusually long paragraphs at sentence or word boundaries when necessary.
+7. Generate a sequence of digital pages.
+8. Assign every page a stable starting and ending text position.
+
+The pagination engine should produce structured page objects.
+
+For example:
+
+```js
+{
+  pageIndex: 0,
+  chapterId: "chapter-1",
+  startBlockId: "paragraph-1",
+  startWordOffset: 0,
+  endWordOffset: 320,
+  content: "Actual book text..."
+}
+```
+
+The numbers above are illustrative.
+
+Implement real content-based pagination, not hardcoded page numbers.
+
+### PAGE MEASUREMENT
+
+Use a hidden measurement container or an equivalent reliable text-layout algorithm that matches the actual reader's:
+
+- Width.
+- Height.
+- Font family.
+- Font size.
+- Line height.
+- Paragraph spacing.
+
+Fit content into a digital page without clipping or accidental overflow.
+
+When the user changes font size, reading width or viewport dimensions, regenerate the digital pagination.
+
+Do not lose the saved reading position during re-pagination.
+
+Preserve the stable text offset and determine which newly generated digital page contains that position.
+
+IMPORTANT:
+
+Digital page counts may differ depending on screen size and reading preferences.
+
+This is acceptable.
+
+The reader must always show the correct current digital page and total digital pages for the current pagination.
+
+Do not pretend these are publisher-printed page numbers.
+
+## B. ACTUAL PAGE-TURN EVENTS DRIVE PROGRESS
+
+Progress must be derived from real page navigation in the reader.
+
+Supported page-turn interactions:
+
+- Clicking Next Page.
+- Clicking Previous Page.
+- Keyboard arrow navigation when focus is within the reader.
+- Supported touch-swipe page navigation.
+
+When the user turns forward:
+
+1. Identify the page being left.
+2. Determine the actual text range completed.
+3. Move to the next page.
+4. Update the current page index.
+5. Update the stable word position.
+6. Update the furthest sequentially reached text position.
+7. Recalculate the reading percentage.
+8. Save the updated reading state.
+
+When the user turns backward:
+
+1. Update the current page.
+2. Restore the corresponding text position.
+3. Update the visible current-page indicator.
+4. Do not erase the historical furthest position already reached.
+5. Do not count the same page again as additional reading progress.
+
+### IMPORTANT: UNIQUE PROGRESS, NOT TOTAL PAGE-TURN COUNT
+
+If a user turns forward three pages, turns backward two pages, then turns forward again, do not count the same pages repeatedly.
+
+Track the furthest sequential text offset reached.
+
+Use this as the progress basis.
+
+For example:
+
+```js
+furthestReadWordOffset = Math.max(
+  previousFurthestReadWordOffset,
+  currentSequentialPageEndWordOffset
+);
+```
+
+The total book word count should be calculated from the actual normalized full text.
+
+Calculate:
+
+```js
+progressPercentage = Math.min(
+  100,
+  Math.floor(
+    (furthestReadWordOffset / totalWordCount) * 100
+  )
+);
+```
+
+Adjust the implementation for the actual text structure and final page boundaries.
+
+Do not use dummy values.
+
+### C. NAVIGATION AND READING PROGRESS
+
+Distinguish between normal page turning and jumping through a table of contents.
+
+If a user directly jumps to Chapter 8 through the table of contents:
+
+- Navigate to that chapter.
+- Update the current reading position.
+- Do not automatically claim that all previous chapters have been read.
+- Do not increase furthest sequential progress merely because a user jumped to a distant chapter.
+
+Only sequential forward page-turn events should advance the furthest-read progress.
+
+Backward navigation must never artificially reduce the furthest position.
+
+This avoids giving the impression that someone has completed a book simply by opening its final chapter.
+
+### D. SAVE PROGRESS AUTOMATICALLY
+
+Save the updated reading state after real navigation events.
+
+Persist:
+
+- Current chapter ID.
+- Current digital page index.
+- Stable text/word offset.
+- Furthest sequential word offset.
+- Current digital page count.
+- Last reading timestamp.
+- Progress percentage.
+- Reading status.
+
+Save on page turns and when leaving or closing the reader.
+
+Use a reliable debounced persistence mechanism without losing the final page-turn event.
+
+Use small metadata records in localStorage or the existing database.
+
+Do not store entire book texts in localStorage.
+
+### E. WHAT THE PROGRESS REPRESENTS
+
+The application tracks actual content navigated through its reading interface.
+
+It cannot verify whether the user read each sentence attentively.
+
+Do not claim to measure verified reading time or attention.
+
+Use clear labels such as:
+
+- Current Page.
+- Furthest Page Reached.
+- Reader Progress.
+- Completed Digital Pages.
+
+Do not fabricate reading activity.
+
+==================================================
+# 6. AUTOMATIC COMPLETION
+==================================================
+
+When a user sequentially turns through the final content page and reaches the book's end:
+
+- Set reading progress to 100%.
+- Update reading status to COMPLETED.
+- Record the completion date.
+- Update reading statistics.
+- Show a beautiful completion animation.
+- Display a completion confirmation or notification.
+
+Do not mark the book completed merely because the user opened the last chapter through a direct navigation jump.
+
+A completion action should only be triggered after sequentially reaching the final content boundary.
+
+Provide an option to undo an accidental completion.
+
+==================================================
+# 7. READING SETTINGS
+==================================================
+
+Create an elegant settings panel with:
+
+- Font size.
+- Font family: serif or sans-serif.
+- Line height.
+- Reading width.
+- Light theme.
+- Sepia theme.
+- Dark theme.
+
+When preferences change:
+
+1. Recalculate digital pagination.
+2. Preserve the stable text location.
+3. Move to the appropriate newly calculated page.
+4. Update current-page and total-page indicators.
+5. Do not increase reading progress simply because the page layout changed.
+
+Persist user preferences.
+
+==================================================
+# 8. MY LIBRARY
+==================================================
+
+Create or extend:
+
+`/library`
+
+Organize books into:
+
+### WANT TO READ
+Books saved for later.
+
+### CURRENTLY READING
+Show:
+
+- Book cover.
+- Title.
+- Author.
+- Automatically calculated current page.
+- Total digital pages.
+- Furthest page reached.
+- Progress percentage.
+- Continue Reading action.
+
+### COMPLETED
+Show:
+
+- Completed books.
+- Completion dates.
+- User ratings.
+- Personal reflections.
+
+### DID NOT FINISH
+Books the reader chose not to continue.
+
+### CONTINUE READING
+Feature the most recently opened book.
+
+Display:
+
+"Continue where you left off."
+
+The button must reopen the actual reader at the exact saved text position.
+
+Progress must be read from the real reading-state record, not from manually entered UI values.
+
+==================================================
+# 9. MANUALLY ADDING BOOKS
+==================================================
+
+Create a functional Add Book form.
+
+Include:
+
+- Title.
+- Author.
+- Genre.
+- Mood.
+- Reading pace.
+- Description.
+- Cover URL.
+- Optional authorized plain-text file upload.
+
+IMPORTANT CHANGE:
+
+Do not ask the user to manually enter Current Page or Reading Percentage.
+
+Do not use manually entered page progress for a book that cannot be read through our website.
+
+There are two supported cases:
+
+CASE A — BOOK HAS READABLE TEXT
+
+If the user provides appropriately authorized readable text:
+
+- Add the book to their catalogue.
+- Process the text.
+- Make it available in the built-in reader.
+- Automatically paginate the text.
+- Track progress through real page-turn events.
+
+CASE B — BOOK HAS NO READABLE TEXT
+
+If the user only adds book metadata:
+
+- Add it to the personal library.
+- Allow Want to Read, Paused and other status changes.
+- Label it TRACKING ONLY.
+- Do not present fake current-page tracking.
+- Do not show an editable progress percentage.
+- Do not claim that the user can read it inside the application.
+
+For this prototype, support plain-text uploads reliably.
+
+Do not attempt to build a complicated EPUB/PDF conversion pipeline unless the necessary functionality already exists.
+
+Store larger uploaded text files in IndexedDB where appropriate.
+
+==================================================
+# 10. BOOKMARKS, NOTES AND SAVED PASSAGES
+==================================================
+
+Integrate the reader with our existing Notes & Highlights functionality.
+
+When a user selects a passage, display a refined contextual toolbar.
+
+Options:
+
+- Highlight.
+- Save Passage.
+- Add Personal Note.
+- Bookmark Location.
+
+Save:
+
+- Book ID.
+- Chapter ID.
+- Stable text start offset.
+- Stable text end offset.
+- Selected text.
+- Current digital page.
+- Personal reflection.
+- Highlight colour.
+- Creation timestamp.
+
+Users must be able to revisit their saved passages and notes from their library.
+
+When text layout changes, restore saved highlights using stable text offsets rather than relying only on digital page numbers.
+
+The existing automatic infinite Notes & Highlights slider must remain visually and behaviourally unchanged.
+
+Connect it to saved data without replacing its existing animation.
+
+==================================================
+# 11. READING HISTORY AND STATISTICS
+==================================================
+
+Update statistics using actual reader-progress records.
+
+Include:
+
+- Books started.
+- Books completed.
+- Furthest reading progress.
+- Digital pages navigated sequentially.
+- Reading activity dates.
+- Reading-session start and end events, if implemented.
+- Completion dates.
+- Reading progress over time.
+
+Do not calculate cumulative page-turn clicks as unique pages read.
+
+Do not count repeated visits to the same text as additional distinct progress.
+
+Do not fabricate reading time.
+
+Keep the distinction between current location and furthest progress.
+
+==================================================
+# 12. AUTHENTICATION AND DATA STORAGE
+==================================================
+
+Preserve the existing demo authentication system and any already configured real authentication provider.
+
+Associate each user's:
+
+- Library.
+- Reading progress.
+- Bookmarks.
+- Notes.
+- Highlights.
+- Reading settings.
+
+with their authenticated user identity.
+
+For the prototype:
+
+Use localStorage for small metadata records and reading progress.
+
+Use IndexedDB for larger uploaded text files.
+
+Use the existing backend if one is already configured.
+
+Never store plain-text passwords in localStorage.
+
+Never use a manually entered page number as a substitute for actual reader progress.
+
+==================================================
+# 13. OFFLINE SUPPORT
+==================================================
+
+Because our catalogue and bundled books are local, support offline reading where technically feasible.
+
+Use:
+
+- Service worker caching for the reader application shell.
+- Caching for bundled book texts.
+- IndexedDB for uploaded local book texts and larger offline assets.
+- Local persistence for reading progress.
+- Local persistence for bookmarks and notes.
+
+A user should be able to:
+
+1. Open a previously cached free book.
+2. Read it offline.
+3. Turn pages.
+4. Save progress.
+5. Refresh the reader.
+6. Resume at the exact last saved location.
+
+Do not claim offline support is working until it has actually been tested.
+
+==================================================
+# 14. DATA STRUCTURES
+==================================================
+
+Use distinct records.
+
+BOOK:
+
+- id
+- title
+- author
+- cover
+- genre
+- description
+- contentFile
+- contentAvailable
+- rightsStatus
+- source
+
+READING STATE:
+
+- id
+- userId
+- bookId
+- status
+- currentChapterId
+- currentPageIndex
+- totalDigitalPages
+- currentWordOffset
+- furthestReadWordOffset
+- totalWordCount
+- progressPercentage
+- lastReadAt
+- completedAt
+
+BOOKMARK:
+
+- id
+- userId
+- bookId
+- chapterId
+- textOffset
+- digitalPageIndex
+- note
+- createdAt
+
+HIGHLIGHT:
+
+- id
+- userId
+- bookId
+- chapterId
+- startOffset
+- endOffset
+- selectedText
+- reflection
+- color
+- createdAt
+
+CUSTOM BOOK:
+
+- id
+- userId
+- title
+- author
+- cover
+- genre
+- contentReference
+- contentAvailable
+- rightsConfirmation
+
+Keep the data structures properly validated and connected.
+
+==================================================
+# 15. DESIGN AND USER EXPERIENCE
+==================================================
+
+Follow our existing visual identity.
+
+Use:
+
+- Warm ivory.
+- Pure white.
+- Dark charcoal typography.
+- Elegant editorial serif headings.
+- Readable serif text for books.
+- Fine warm-grey borders.
+- Refined book covers.
+- Generous whitespace.
+- Professional animations.
+
+EXPLORE PAGE:
+Interactive and visually engaging.
+
+READER:
+Quiet, distraction-free and comfortable.
+
+LIBRARY:
+Personal and beautifully organized.
+
+AUTHENTICATION:
+Premium and minimal.
+
+Do not overanimate the actual reading text.
+
+Do not make the user fight the interface just to turn a page.
+
+==================================================
+# 16. MANDATORY TESTING
+==================================================
+
+Actually run the project.
+
+Run available:
+
+- Production build.
+- Lint.
+- Type checking.
+- Automated tests.
+
+Then execute these tests.
+
+TEST 1:
+Load the local books.json catalogue without an external API.
+
+TEST 2:
+Open a complete book and verify the actual bundled text.
+
+TEST 3:
+Verify that the pagination engine creates pages from the real text.
+
+TEST 4:
+Turn forward through five pages.
+
+Verify that:
+- Current page changes.
+- Stable word offset changes.
+- Furthest progress advances.
+- Progress percentage updates.
+
+TEST 5:
+Turn backward two pages.
+
+Verify:
+- Current location moves backward.
+- Furthest progress does not decrease.
+- Repeatedly viewing pages does not inflate progress.
+
+TEST 6:
+Turn forward again.
+
+Verify that previously reached text is not counted twice.
+
+TEST 7:
+Jump directly to a distant chapter.
+
+Verify that the application does not falsely mark all earlier chapters as sequentially read.
+
+TEST 8:
+Refresh the reader.
+
+Verify the exact saved location is restored.
+
+TEST 9:
+Change font size and viewport width.
+
+Verify that pagination recalculates while preserving the stable reading location and furthest progress.
+
+TEST 10:
+Reach the final content boundary through sequential page turns.
+
+Verify automatic completion and the correct completion date.
+
+TEST 11:
+Add a tracking-only book.
+
+Verify that the app does not provide fake automatic page tracking for a book without readable content.
+
+TEST 12:
+Add a book with authorized text.
+
+Verify that it becomes readable and automatically tracked.
+
+TEST 13:
+Save a bookmark, highlight and personal note.
+
+Refresh the page and verify persistence.
+
+TEST 14:
+Test demo authentication and user-specific reading records.
+
+TEST 15:
+Test an already cached book offline, including page turns and reload recovery.
+
+TEST 16:
+Check reader layout on desktop, tablet and mobile.
+
+TEST 17:
+Confirm all protected landing-page components remain unchanged.
+
+Fix any issues found and rerun failed tests.
+
+Do not claim that a test passed unless it was actually executed.
+
+==================================================
+# 17. FINAL COMPLETION REPORT
+==================================================
+
+At the end, report:
+
+1. Books included in the local catalogue.
+2. Number of full-text books legally verified and bundled.
+3. Pagination algorithm implemented.
+4. How page-turn events update progress.
+5. How backward navigation is handled.
+6. How direct chapter jumps are handled.
+7. How the exact reading position is restored.
+8. How books are marked completed.
+9. Which data is persisted in localStorage and IndexedDB.
+10. Whether offline reading was successfully verified.
+11. Build, lint and test results.
+12. Any remaining limitations.
+
+Clearly distinguish working features from prototypes.
+
+==================================================
+# FINAL PRODUCT OBJECTIVE
+==================================================
+
+The user should be able to discover a free book, add it to their library, open the actual full text on our website, turn pages, and have every legitimate sequential page-turn reflected automatically in their reading progress.
+
+When they return, the application remembers exactly where they stopped.
+
+**No manually entered page numbers. No fake progress sliders. No fabricated reading statistics.**
+
+The reading experience itself drives the tracking system.
+
+The central promise:
+
+"Discover your next story. Read at your own pace. We'll remember where you left off."

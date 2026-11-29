@@ -1,0 +1,6 @@
+{
+  "name": "Folio Room",
+  "description": "A personal space for your reading life — discover books, save meaningful passages, and keep your reading journey close.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

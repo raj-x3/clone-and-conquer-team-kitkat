@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Folio Room — Personal Reading Companion",
+  "short_name": "Folio Room",
+  "description": "A personal space for your reading life — discover books, remember why you saved them, and keep meaningful passages close, even offline.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#f4f1ea",
+  "background_color": "#f4f1ea",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
