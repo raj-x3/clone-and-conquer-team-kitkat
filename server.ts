@@ -14,7 +14,7 @@ const PORT = Number(process.env.PORT) || 3000;
 const VALID_IDS = new Set(CATALOGUE_SUMMARIES.map((b) => b.id));
 
 type BookSource =
-  | 'Folio Room'
+  | 'Node Leaf'
   | 'Open Library'
   | 'Google Books'
   | 'Project Gutenberg';
@@ -692,7 +692,7 @@ async function startServer() {
     }
   });
 
-  // Unified search endpoint: emotion/mood understanding + Folio Room + Open Library + Google Books + Gutenberg + optional Gemini enrichment
+  // Unified search endpoint: emotion/mood understanding + Node Leaf + Open Library + Google Books + Gutenberg + optional Gemini enrichment
   app.post('/api/books/search', async (req, res) => {
     const rawQuery = req.body?.query;
     if (typeof rawQuery !== 'string') {
@@ -711,7 +711,7 @@ async function startServer() {
     const { detectedEmotions, matchedMoods, libraryQueries, reasonMap } =
       interpretEmotionAndIntent(query);
 
-    // Score local Folio Room catalogue semantically + by keyword + by emotion/mood
+    // Score local Node Leaf catalogue semantically + by keyword + by emotion/mood
     const lowerQ = query.toLowerCase();
     const queryWords = lowerQ
       .split(/\s+/)
@@ -776,7 +776,7 @@ async function startServer() {
             model: 'gemini-4-hydrogen',
             contents: [
               `Reader query or emotion: "${query}"`,
-              'Select up to 5 matching Folio Room books and provide 2 crisp library search terms to fetch additional books from Open Library and Google Books.',
+              'Select up to 5 matching Node Leaf books and provide 2 crisp library search terms to fetch additional books from Open Library and Google Books.',
               catalogueText,
             ].join('\n\n'),
             config: {
@@ -868,7 +868,7 @@ async function startServer() {
 
     const localResults = localIdsOrdered.map((id) => ({
       id,
-      source: 'Folio Room' as const,
+      source: 'Node Leaf' as const,
       matchReason:
         aiMatchedReasons.get(id) ||
         localScored.find((x) => x.book.id === id)?.reason ||
@@ -890,7 +890,7 @@ async function startServer() {
       localMatches: localResults,
       externalBooks: externalDeduped,
       sources: {
-        folioRoom: localResults.length,
+        nodeLeaf: localResults.length,
         openLibrary: externalDeduped.filter((b) => b.source === 'Open Library').length,
         googleBooks: externalDeduped.filter((b) => b.source === 'Google Books').length,
         gutenberg: externalDeduped.filter((b) => b.source === 'Project Gutenberg').length,
@@ -949,12 +949,12 @@ async function startServer() {
       `Reader request: "${query}"`,
       `Active UI filters context: Category=${filters.category}, Mood=${filters.mood}, Pace=${filters.pace}.`,
       '',
-      'Folio Room Catalogue:',
+      'Node Leaf Catalogue:',
       catalogueText,
       '',
       'Instructions:',
-      '1. Pick up to 6 books from the Folio Room Catalogue above that genuinely match the reader request, ordered from strongest match to weakest match. Only use exact `id` values from the catalogue above. Explain in one warm, specific sentence why each selected book fits.',
-      '2. Also suggest up to 3 real, well-known published books NOT in the Folio Room Catalogue above that fit the reader request closely. Never invent fake books or fake authors.',
+      '1. Pick up to 6 books from the Node Leaf Catalogue above that genuinely match the reader request, ordered from strongest match to weakest match. Only use exact `id` values from the catalogue above. Explain in one warm, specific sentence why each selected book fits.',
+      '2. Also suggest up to 3 real, well-known published books NOT in the Node Leaf Catalogue above that fit the reader request closely. Never invent fake books or fake authors.',
       '3. Write a concise 1–2 sentence curatorSummary addressing the reader request directly.',
     ].join('\n');
 
@@ -965,7 +965,7 @@ async function startServer() {
           contents: prompt,
           config: {
             systemInstruction:
-              'You are a knowledgeable literary bookseller and curator for Folio Room. Return strictly factual book metadata and concise, editorial explanations without hype or emojis.',
+              'You are a knowledgeable literary bookseller and curator for Node Leaf. Return strictly factual book metadata and concise, editorial explanations without hype or emojis.',
             thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
             responseMimeType: 'application/json',
             responseSchema: {
@@ -1129,7 +1129,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Folio Room server listening on http://0.0.0.0:${PORT}`);
+    console.log(`Node Leaf server listening on http://0.0.0.0:${PORT}`);
   });
 }
 
