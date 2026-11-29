@@ -169,8 +169,8 @@ export const TopBar: React.FC<TopBarProps> = ({
         {/* Center: Stacked Wordmark + Pill Search Bar */}
         <div className="flex flex-col items-center mx-auto pointer-events-auto">
           <div className="font-display font-bold text-[25px] leading-[0.86] tracking-[-0.04em] text-[#141414] text-center select-none mb-3">
-            <span className="block">Folio</span>
-            <span className="block">Room</span>
+            <span className="block">Node</span>
+            <span className="block">Leaf</span>
           </div>
 
           <div
