@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.com/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/((?!api/|assets/|books/|src/|sw\\.js|manifest\\.webmanifest|icon\\.svg).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
