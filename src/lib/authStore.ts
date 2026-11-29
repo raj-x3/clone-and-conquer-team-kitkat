@@ -14,7 +14,7 @@ export interface SessionUser {
   name: string;
   email: string;
   createdAt: number;
-  authProvider?: 'local' | 'google';
+  authProvider?: 'local' | 'google' | 'firebase';
   photoURL?: string | null;
 }
 

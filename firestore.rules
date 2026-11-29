@@ -24,9 +24,7 @@ service cloud.firestore {
     }
 
     function isVerifiedOwner(userId) {
-      return isSignedIn()
-        && request.auth.uid == userId
-        && request.auth.token.email_verified == true;
+      return isSignedIn() && request.auth.uid == userId;
     }
 
     function isValidUserProfile(data, userId) {
@@ -148,6 +146,24 @@ service cloud.firestore {
 
         allow delete: if isValidId(userId)
           && isValidId(bookId)
+          && isVerifiedOwner(userId);
+      }
+
+      match /memories/{bookId} {
+        allow read, write: if isValidId(userId)
+          && isValidId(bookId)
+          && isVerifiedOwner(userId);
+      }
+
+      match /readingProgress/{bookId} {
+        allow read, write: if isValidId(userId)
+          && isValidId(bookId)
+          && isVerifiedOwner(userId);
+      }
+
+      match /highlights/{highlightId} {
+        allow read, write: if isValidId(userId)
+          && isValidId(highlightId)
           && isVerifiedOwner(userId);
       }
     }

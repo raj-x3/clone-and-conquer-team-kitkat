@@ -49,6 +49,9 @@ import { ExplorePage } from './components/ExplorePage';
 import { AuthPage } from './components/AuthPage';
 import { LibraryPage } from './components/LibraryPage';
 import { ReaderPage } from './components/ReaderPage';
+import { ProfilePage } from './components/ProfilePage';
+import { StatsPage } from './components/StatsPage';
+import { useAuth } from './contexts/AuthContext';
 import catalogJson from './data/books.json';
 import { getCustomBookById } from './lib/customBooksStore';
 import { getAllHighlights } from './lib/readingStore';
@@ -246,9 +249,7 @@ export default function App() {
 
 function AppContent() {
   const { pathname, search, navigate, readerBookId } = useAppRoute();
-  const [currentUser, setCurrentUser] = useState<SessionUser | null>(() =>
-    getStoredSession()
-  );
+  const { currentUser, authLoading, signOut: authSignOut, setSessionUser } = useAuth();
   const [readingList, setReadingList] = useState<ReadingListEntry[]>(() => {
     const u = getStoredSession();
     return u ? loadUserReadingList(u.id) : [];
@@ -344,68 +345,58 @@ function AppContent() {
       if (idbJournals) setJournals(idbJournals);
       if (idbGoals) setGoals(idbGoals);
       if (queue) setSyncQueue(queue);
-      const activeUser = getStoredSession() || idbSession || null;
-      if (activeUser && !getStoredSession()) {
-        setCurrentUser(activeUser);
-        persistSession(activeUser);
-      }
-      if (activeUser) {
-        const localList = loadUserReadingList(activeUser.id);
-        const idbList = await hydrateUserReadingListFromIdb(activeUser.id);
-        if (!mounted) return;
-        const resolved =
-          localList.length > 0 ? localList : idbList || [];
-        setReadingList(resolved);
-      }
+      void idbSession;
     })();
     return () => {
       mounted = false;
     };
   }, []);
 
-  // Subscribe to Firebase Authentication & live Firestore Reading List
+  // Hydrate readingList and subscribe to Firestore when currentUser changes
   useEffect(() => {
-    let unsubscribeList: (() => void) | null = null;
-    const unsubscribeAuth = listenToFirebaseAuth((fbUser) => {
-      if (unsubscribeList) {
-        unsubscribeList();
-        unsubscribeList = null;
-      }
+    if (!currentUser) {
+      setReadingList([]);
+      return;
+    }
 
-      if (fbUser && fbUser.emailVerified) {
-        const fbSession = toSessionUser(fbUser);
-        setCurrentUser(fbSession);
-        persistSession(fbSession);
+    let cancelled = false;
+    const localList = loadUserReadingList(currentUser.id);
+    setReadingList(localList);
 
-        void ensureFirebaseUserDocuments(fbUser).catch((err) => {
-          console.error('Failed to sync user profile in Firestore:', err);
-        });
-
-        unsubscribeList = subscribeFirebaseReadingList(
-          fbUser.uid,
-          (entries) => {
-            setReadingList(entries);
-            saveUserReadingList(fbUser.uid, entries);
-          },
-          (err) => {
-            console.error('Reading list snapshot error:', err);
-          }
-        );
-      } else {
-        const stored = getStoredSession();
-        if (stored?.authProvider === 'google') {
-          persistSession(null);
-          setCurrentUser(null);
-          setReadingList([]);
-        }
+    void hydrateUserReadingListFromIdb(currentUser.id).then((idbList) => {
+      if (cancelled) return;
+      if (localList.length === 0 && idbList && idbList.length > 0) {
+        setReadingList(idbList);
       }
     });
 
+    if (
+      currentUser.authProvider === 'google' ||
+      currentUser.authProvider === 'firebase'
+    ) {
+      const unsubscribeList = subscribeFirebaseReadingList(
+        currentUser.id,
+        (entries) => {
+          if (cancelled) return;
+          if (entries.length > 0 || localList.length === 0) {
+            setReadingList(entries);
+            saveUserReadingList(currentUser.id, entries);
+          }
+        },
+        (err) => {
+          console.warn('Reading list snapshot warning:', err);
+        }
+      );
+      return () => {
+        cancelled = true;
+        unsubscribeList();
+      };
+    }
+
     return () => {
-      if (unsubscribeList) unsubscribeList();
-      unsubscribeAuth();
+      cancelled = true;
     };
-  }, []);
+  }, [currentUser?.id, currentUser?.authProvider]);
 
   // Ensure hero dimensions & body classes stay clean across SPA routes
   useEffect(() => {
@@ -1493,15 +1484,14 @@ function AppContent() {
       redirectTarget: string,
       pendingBookId: string | null
     ) => {
-      setCurrentUser(user);
-      persistSession(user);
+      setSessionUser(user);
 
       let baseList: ReadingListEntry[] = [];
-      if (user.authProvider === 'google') {
+      if (user.authProvider === 'google' || user.authProvider === 'firebase') {
         try {
           baseList = await fetchFirebaseReadingList(user.id);
         } catch (err) {
-          console.error('Failed to load Firestore reading list:', err);
+          console.warn('Failed to load Firestore reading list:', err);
           baseList = loadUserReadingList(user.id);
         }
       } else {
@@ -1517,7 +1507,10 @@ function AppContent() {
           pendingBookId,
           baseList
         );
-        if (added && user.authProvider === 'google') {
+        if (
+          added &&
+          (user.authProvider === 'google' || user.authProvider === 'firebase')
+        ) {
           try {
             await upsertFirebaseReadingListItem(
               user.id,
@@ -1525,7 +1518,7 @@ function AppContent() {
               'Want to Read'
             );
           } catch (err) {
-            console.error('Failed to persist pending book to Firestore:', err);
+            console.warn('Failed to persist pending book to Firestore:', err);
           }
         }
         setReadingList(nextList);
@@ -1552,24 +1545,22 @@ function AppContent() {
       navigate(redirectTarget || '/library');
       showToast(`Welcome back, ${user.name}.`);
     },
-    [addBookToUserList, navigate, showToast]
+    [addBookToUserList, navigate, setSessionUser, showToast]
   );
 
   const handleSignOut = useCallback(() => {
-    const wasGoogle = currentUser?.authProvider === 'google';
-    persistSession(null);
-    setCurrentUser(null);
-    setReadingList([]);
-    if (wasGoogle) {
-      void signOutFirebase().catch((err) => {
-        console.error('Firebase sign-out error:', err);
-      });
-    }
-    showToast('Signed out.');
-    if (pathname === '/library') {
-      navigate('/explore');
-    }
-  }, [currentUser, pathname, navigate, showToast]);
+    void authSignOut().then(() => {
+      setReadingList([]);
+      showToast('Signed out.');
+      if (
+        pathname === '/library' ||
+        pathname === '/profile' ||
+        pathname === '/stats'
+      ) {
+        navigate('/explore');
+      }
+    });
+  }, [authSignOut, pathname, navigate, showToast]);
 
   const handleOpenJournalForBook = useCallback(
     (bookId: string) => {
@@ -1705,6 +1696,30 @@ function AppContent() {
           currentUser={currentUser}
           readingListCount={readingList.length}
           onAuthComplete={handleAuthComplete}
+          onNavigate={navigate}
+          onSignOut={handleSignOut}
+        />
+      );
+    }
+
+    if (pathname === '/profile') {
+      return (
+        <ProfilePage
+          currentUser={currentUser}
+          authLoading={authLoading}
+          readingList={readingList}
+          onNavigate={navigate}
+          onSignOut={handleSignOut}
+        />
+      );
+    }
+
+    if (pathname === '/stats') {
+      return (
+        <StatsPage
+          currentUser={currentUser}
+          authLoading={authLoading}
+          readingList={readingList}
           onNavigate={navigate}
           onSignOut={handleSignOut}
         />

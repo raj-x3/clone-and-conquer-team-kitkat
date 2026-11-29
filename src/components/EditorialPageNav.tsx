@@ -28,6 +28,12 @@ export const EditorialPageNav: React.FC<EditorialPageNavProps> = ({
       to: '/library',
       active: currentRoute === '/library',
     },
+    ...(currentUser
+      ? [
+          { label: 'Stats', to: '/stats', active: currentRoute === '/stats' },
+          { label: 'Profile', to: '/profile', active: currentRoute === '/profile' },
+        ]
+      : []),
     { label: 'Reading Journal', to: '/#memories', active: false },
   ];
 
@@ -94,9 +100,9 @@ export const EditorialPageNav: React.FC<EditorialPageNavProps> = ({
             <div className="hidden md:flex items-center gap-3">
               <button
                 type="button"
-                onClick={() => handleLinkClick('/library')}
+                onClick={() => handleLinkClick('/profile')}
                 className="inline-flex items-center gap-2 text-[13px] font-medium text-[#292723] hover:text-[#77736C] transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#292723]"
-                title={`Signed in as ${currentUser.email}`}
+                title={`Open profile (${currentUser.email})`}
               >
                 <User className="w-3.5 h-3.5 text-[#77736C]" strokeWidth={1.75} />
                 <span>{currentUser.name}</span>

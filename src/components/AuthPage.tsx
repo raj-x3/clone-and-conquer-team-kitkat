@@ -6,10 +6,8 @@ import {
   DEMO_READER_CREDENTIALS,
   SessionUser,
   getPendingAction,
-  signInWithCredentials,
-  signUpWithDetails,
 } from '../lib/authStore';
-import { signInWithGooglePopup } from '../lib/firebase';
+import { useAuth } from '../contexts/AuthContext';
 import { BookCoverArt } from './BookCoverArt';
 import { EditorialPageNav } from './EditorialPageNav';
 import { EDITORIAL_EASE, EditorialRule } from './motion/EditorialMotion';
@@ -71,13 +69,17 @@ export const AuthPage: React.FC<AuthPageProps> = ({
     [pendingBookId]
   );
 
+  const { signIn, signUp, signInWithGoogle, sendPasswordReset } = useAuth();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [infoMsg, setInfoMsg] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
+  const [resetLoading, setResetLoading] = useState(false);
 
   const switchHref = useMemo(() => {
     const targetPath = mode === 'signin' ? '/signup' : '/signin';
@@ -92,51 +94,96 @@ export const AuthPage: React.FC<AuthPageProps> = ({
     return qs ? `${targetPath}?${qs}` : targetPath;
   }, [mode, redirectTarget, pendingBookId]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
-    setSubmitting(true);
+    setInfoMsg(null);
 
-    const res =
-      mode === 'signin'
-        ? signInWithCredentials(email, password)
-        : signUpWithDetails(name, email, password);
-
-    setSubmitting(false);
-
-    if (!res.ok) {
-      setErrorMsg(res.error);
+    const cleanEmail = email.trim();
+    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setErrorMsg('Please enter a valid email address.');
       return;
     }
 
-    onAuthComplete(
-      { ...res.user, authProvider: 'local' },
-      redirectTarget,
-      pendingBookId
-    );
-  };
+    if (mode === 'signup') {
+      if (name.trim().length < 2) {
+        setErrorMsg('Please enter your full name (at least 2 characters).');
+        return;
+      }
+      if (password.length < 6) {
+        setErrorMsg('Password must be at least 6 characters.');
+        return;
+      }
+      if (password !== confirmPassword) {
+        setErrorMsg('Passwords do not match.');
+        return;
+      }
+    } else if (!password) {
+      setErrorMsg('Please enter your password.');
+      return;
+    }
 
-  const handleGoogleAuth = async () => {
-    setErrorMsg(null);
-    setGoogleLoading(true);
-    const res = await signInWithGooglePopup();
-    setGoogleLoading(false);
+    setSubmitting(true);
+    const res =
+      mode === 'signin'
+        ? await signIn(cleanEmail, password)
+        : await signUp(name.trim(), cleanEmail, password);
+    setSubmitting(false);
 
-    if (!res.ok) {
-      setErrorMsg(res.error);
+    if (!res.ok || !res.user) {
+      setErrorMsg(res.error || 'Authentication failed.');
       return;
     }
 
     onAuthComplete(res.user, redirectTarget, pendingBookId);
   };
 
+  const handleGoogleAuth = async () => {
+    setErrorMsg(null);
+    setInfoMsg(null);
+    setGoogleLoading(true);
+    const res = await signInWithGoogle();
+    setGoogleLoading(false);
+
+    if (res.redirected) {
+      setInfoMsg('Redirecting to Google sign-in…');
+      return;
+    }
+
+    if (!res.ok || !res.user) {
+      setErrorMsg(res.error || 'Google sign-in failed.');
+      return;
+    }
+
+    onAuthComplete(res.user, redirectTarget, pendingBookId);
+  };
+
+  const handlePasswordReset = async () => {
+    setErrorMsg(null);
+    setInfoMsg(null);
+    const cleanEmail = email.trim();
+    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setErrorMsg('Enter your email address above first to receive a password reset link.');
+      return;
+    }
+    setResetLoading(true);
+    const res = await sendPasswordReset(cleanEmail);
+    setResetLoading(false);
+    if (!res.ok) {
+      setErrorMsg(res.error || 'Unable to send reset email.');
+      return;
+    }
+    setInfoMsg(`Password reset email sent to ${cleanEmail}. Check your inbox.`);
+  };
+
   const handleFillDemo = () => {
     setEmail(DEMO_READER_CREDENTIALS.email);
     setPassword(DEMO_READER_CREDENTIALS.password);
     setErrorMsg(null);
+    setInfoMsg(null);
   };
 
-  const isBusy = submitting || googleLoading;
+  const isBusy = submitting || googleLoading || resetLoading;
 
   return (
     <div className="min-h-screen bg-[#F7F5F0] text-[#292723] flex flex-col">
@@ -364,7 +411,50 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                       )}
                     </button>
                   </div>
+                  {mode === 'signin' && (
+                    <div className="mt-1.5 flex justify-end">
+                      <button
+                        type="button"
+                        onClick={handlePasswordReset}
+                        disabled={isBusy}
+                        className="text-[12px] text-[#77736C] hover:text-[#292723] underline underline-offset-4 disabled:opacity-50"
+                      >
+                        {resetLoading ? 'Sending reset link…' : 'Forgot password?'}
+                      </button>
+                    </div>
+                  )}
                 </div>
+
+                {mode === 'signup' && (
+                  <div>
+                    <label
+                      htmlFor="auth-confirm-password"
+                      className="block text-[12px] font-medium uppercase tracking-[0.1em] text-[#77736C] mb-1.5"
+                    >
+                      Confirm Password
+                    </label>
+                    <input
+                      id="auth-confirm-password"
+                      type={showPassword ? 'text' : 'password'}
+                      required
+                      disabled={isBusy}
+                      autoComplete="new-password"
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      placeholder="Re-enter your password"
+                      className="w-full h-11 px-3.5 bg-[#F7F5F0] border border-[#E7E3DC] focus:border-[#292723] text-[14px] text-[#292723] placeholder:text-[#77736C]/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#292723]/25 transition-colors disabled:opacity-60"
+                    />
+                  </div>
+                )}
+
+                {infoMsg && (
+                  <div
+                    role="status"
+                    className="p-3 border border-[#9B9C82]/45 bg-[#9B9C82]/10 text-[13px] text-[#292723]"
+                  >
+                    {infoMsg}
+                  </div>
+                )}
 
                 {errorMsg && (
                   <div

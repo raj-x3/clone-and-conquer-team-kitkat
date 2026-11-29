@@ -197,3 +197,43 @@ export const DEFAULT_READER_SETTINGS: ReaderSettings = {
   theme: 'light',
 };
 
+export interface UserProfileRecord {
+  userId: string;
+  fullName: string;
+  username: string;
+  email: string;
+  avatarUrl: string;
+  bio: string;
+  favouriteGenres: string[];
+  preferredMoods: string[];
+  favouriteAuthors: string[];
+  preferredPace: 'Slow' | 'Medium' | 'Fast';
+  favouriteBookId: string | null;
+  readingGoal: number;
+  joinedAt: number;
+  updatedAt: number;
+}
+
+export interface PersonalNoteItem {
+  id: string;
+  content: string;
+  chapterTitle?: string;
+  createdAt: number;
+  updatedAt: number;
+}
+
+export interface BookMemoryRecord {
+  id: string;
+  userId: string;
+  bookId: string;
+  whySaved: string;
+  recommendedBy: string;
+  discoverySource: string;
+  expectations: string;
+  privateReflection: string;
+  personalNotes: PersonalNoteItem[];
+  createdAt: number;
+  updatedAt: number;
+}
+
+

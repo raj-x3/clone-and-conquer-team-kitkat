@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-export type AppRoute = '/' | '/explore' | '/signin' | '/signup' | '/library' | '/read';
+export type AppRoute = '/' | '/explore' | '/signin' | '/signup' | '/library' | '/read' | '/profile' | '/stats';
 
 export interface RouteLocation {
   pathname: AppRoute;
@@ -11,7 +11,7 @@ export interface RouteLocation {
   fullPath: string;
 }
 
-const VALID_ROUTES: AppRoute[] = ['/', '/explore', '/signin', '/signup', '/library', '/read'];
+const VALID_ROUTES: AppRoute[] = ['/', '/explore', '/signin', '/signup', '/library', '/read', '/profile', '/stats'];
 
 export function getReaderBookIdFromPath(rawPathname: string): string | null {
   const clean = rawPathname.replace(/\/+$/, '') || '/';
