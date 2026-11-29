@@ -298,6 +298,12 @@ export const CurvedBookArchive: React.FC<CurvedBookArchiveProps> = ({
   // Open detail sheet with clip-path expansion from center cover rect + 7-circle ink blot reveal
   const openDetailForBook = useCallback(
     (book: ExploreBook) => {
+      // For FREE TO READ books, go directly to the reader
+      if (book.accessType === 'FREE TO READ' && onNavigate) {
+        onNavigate(`/read/${book.id}`);
+        return;
+      }
+
       const sim = simRef.current;
       sim.T = Math.round(sim.s);
       sim.s = sim.T;
@@ -1132,6 +1138,18 @@ export const CurvedBookArchive: React.FC<CurvedBookArchiveProps> = ({
               <BookOpen className="w-3.5 h-3.5" />
               <span>Open Page 1 &amp; Description</span>
             </button>
+
+            {activeBook.accessType === 'FREE TO READ' && onNavigate && (
+              <button
+                type="button"
+                onClick={() => onNavigate(`/read/${activeBook.id}`)}
+                className="press-btn inline-flex items-center gap-1.5 h-9 px-4 text-[11px] uppercase tracking-[0.12em] font-semibold border border-[#2D6A4F] bg-[#2D6A4F] text-[#F3F0EA] hover:bg-[#1f4d38] transition-colors cursor-pointer"
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                <span>Read Now</span>
+              </button>
+            )}
+
           </div>
         )}
 
